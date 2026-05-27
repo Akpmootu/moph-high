@@ -1,0 +1,24 @@
+# ignore folders with digits (temp folders)
+[0-9][0-9][0-9][0-9][0-9][0-9]
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]
+
+# ignore document and media files not used by web directly
+*.pdf
+*.docx
+*.xlsx
+*.xlsx.tmp
+~$*
+
+# ignore raw student images directory
+pic-student/
+pic-student.zip
+*.zip
+
+# ignore example mockups or scripts not needed for deployment
+example.png
+generate_schedule.py
+*.py
+
+# ignore operating system files
+.DS_Store
+Thumbs.db

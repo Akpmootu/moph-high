@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หลักสูตรนักบริหารระดับสูง กระทรวงสาธารณสุข (นบส.สธ.) รุ่นที่ 7</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo_web.png">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       Loading Screen & Leadership Quotes
+       ========================================== -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo-container">
+        <div class="loader-logo-ring"></div>
+        <img src="logo_web.png" alt="MOPH Logo" class="loader-logo">
+      </div>
+      <div class="loader-quote-container">
+        <div id="loader-quote" class="loader-quote">กำลังโหลดข้อมูล...</div>
+        <div id="loader-author" class="loader-author"></div>
+      </div>
+      <div class="loader-progress-track">
+        <div id="loader-progress-bar" class="loader-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Application Container
+       ========================================== -->
+  <div class="app-container">
+    
+    <!-- Mobile Sticky Header -->
+    <header class="mobile-header">
+      <div class="mobile-title-container">
+        <img src="logo_web.png" alt="Logo" class="mobile-logo">
+        <span class="mobile-app-title">นบส.สธ. รุ่นที่ 7</span>
+      </div>
+      <button id="menu-toggle-btn" class="menu-toggle-btn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-nav" class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo_web.png" alt="MOPH Logo" class="sidebar-logo">
+        <h1 class="sidebar-title">นบส.สธ. รุ่นที่ 7</h1>
+        <p class="sidebar-subtitle">กระทรวงสาธารณสุข</p>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a class="menu-item-link active" data-target="home-page">
+          <i class="fa-solid fa-house"></i> หน้าแรก
+        </a>
+        <a class="menu-item-link" data-target="schedule-page">
+          <i class="fa-solid fa-calendar-days"></i> ตารางเรียน
+        </a>
+        <a class="menu-item-link" data-target="yearbook-page">
+          <i class="fa-solid fa-users"></i> ทำเนียบรุ่น
+        </a>
+        <a class="menu-item-link" data-target="lecturers-page">
+          <i class="fa-solid fa-chalkboard-user"></i> ทำเนียบวิทยากร
+        </a>
+        <a class="menu-item-link" data-target="gallery-page">
+          <i class="fa-solid fa-images"></i> ภาพกิจกรรม
+        </a>
+        <a class="menu-item-link" data-target="materials-page">
+          <i class="fa-solid fa-book-bookmark"></i> คลังสื่อการสอน
+        </a>
+        <a class="menu-item-link" data-target="admin-page" id="admin-menu-btn">
+          <i class="fa-solid fa-user-gear"></i> การจัดการข้อมูล
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="creator-credit">
+          <strong>จัดทำโดย:</strong>
+          นายอรรฆพร ศรีปานรอด<br>
+          นักวิชาการคอมพิวเตอร์ปฏิบัติการ<br>
+          กลุ่มงานสุขภาพดิจิทัล สสจ.สตูล<br>
+          <span class="app-version">เวอร์ชัน 1.1.2</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar (Title & Year Badge) -->
+      <div class="top-bar">
+        <div id="page-title-banner" class="page-title-banner">หน้าแรก</div>
+        <div class="badge-year">
+          <i class="fa-solid fa-graduation-cap"></i> ประจำปี 2569
+        </div>
+      </div>
+
+      <!-- Google Sheets Sync Status Bar -->
+      <div id="sync-status-bar" style="
+        font-size: 0.72rem; color: var(--text-muted); padding: 0.35rem 0.85rem;
+        background: #f8fafc; border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm); margin-bottom: 1.25rem;
+        display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+      ">
+        <i class="fa-solid fa-cloud" style="color: var(--primary-light);"></i>
+        <span id="sync-status-text">กำลังเชื่อมต่อ Google Sheets...</span>
+      </div>
+
+      <!-- ==========================================
+           Section: Home / Landing
+           ========================================== -->
+      <section id="home-page" class="page-section active">
+        <!-- Live Class Banner Home -->
+        <div id="live-class-banner-home" class="live-class-banner" style="display: none; margin-bottom: 1.5rem;"></div>
+        
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="hero-badge">
+              <i class="fa-solid fa-award"></i> นักบริหารระดับสูง รุ่นที่ 7
+            </span>
+            <h2 class="hero-title">
+              หลักสูตรนักบริหารระดับสูง<br>
+              <span>กระทรวงสาธารณสุข (นบส.สธ.)</span>
+            </h2>
+            <p class="hero-description">
+              มุ่งขับเคลื่อนการเป็นผู้นำยุคใหม่ที่มีวิสัยทัศน์กว้างไกล มีคุณธรรมจริยธรรม 
+              และความสามารถในการบริหารจัดการนวัตกรรมเพื่อสุขภาพ เพื่อการปฏิรูประบบสาธารณสุขและสร้างสุขภาวะที่ดีแก่ประชาชนชาวไทย
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-accent navigate-to" data-target="schedule-page">
+                <i class="fa-solid fa-calendar-days"></i> ตรวจสอบตารางเรียน
+              </button>
+              <button class="btn btn-outline-white navigate-to" data-target="yearbook-page">
+                <i class="fa-solid fa-users"></i> ทำเนียบผู้เรียน
+              </button>
+            </div>
+          </div>
+          <div class="hero-image-container">
+            <div class="hero-slideshow" id="hero-slideshow">
+              <!-- Slides จะ render โดย JS -->
+              <button class="hero-slideshow-nav prev" id="hero-slide-prev"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="hero-slideshow-nav next" id="hero-slide-next"><i class="fa-solid fa-chevron-right"></i></button>
+              <div class="hero-slideshow-dots" id="hero-slide-dots"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="hub-section-title">
+          <i class="fa-solid fa-cubes"></i> ศูนย์บริการข้อมูลหลักสูตร (Information Hub)
+        </h3>
+        
+        <div class="hub-grid">
+          <div class="hub-card navigate-to" data-target="schedule-page">
+            <div class="hub-icon-box">
+              <i class="fa-solid fa-calendar-week"></i>
+            </div>
+            <h4 class="hub-title">ตารางอบรมวิชาการ</h4>
+            <p class="hub-desc">ตรวจสอบรายละเอียดตารางเรียน รายชื่ออาจารย์วิทยากร และสถานที่ห้องเรียนในแต่ละวันของสัปดาห์</p>
+            <span class="hub-link">เข้าสู่เมนู <i class="fa-solid fa-arrow-right-long"></i></span>
+          </div>
+
+          <div class="hub-card navigate-to" data-target="yearbook-page">
+            <div class="hub-icon-box">
+              <i class="fa-solid fa-user-group"></i>
+            </div>
+            <h4 class="hub-title">ทำเนียบผู้เรียน</h4>
+            <p class="hub-desc">รายนาม ช่องทางการติดต่อ และประวัติย่อของผู้เข้าร่วมอบรม นบส.สธ. ทั้ง 41 ท่านจากทั่วประเทศ</p>
+            <span class="hub-link">เข้าสู่เมนู <i class="fa-solid fa-arrow-right-long"></i></span>
+          </div>
+
+          <div class="hub-card navigate-to" data-target="gallery-page">
+            <div class="hub-icon-box">
+              <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <h4 class="hub-title">ภาพกิจกรรมและศึกษาดูงาน</h4>
+            <p class="hub-desc">ประมวลภาพบรรยากาศการเรียนรู้ กิจกรรมกลุ่มย่อย การศึกษาดูงาน และสันทนาการของรุ่น</p>
+            <span class="hub-link">เข้าสู่เมนู <i class="fa-solid fa-arrow-right-long"></i></span>
+          </div>
+
+          <div class="hub-card navigate-to" data-target="materials-page">
+            <div class="hub-icon-box">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <h4 class="hub-title">คลังสไลด์และบทสรุป</h4>
+            <p class="hub-desc">ศูนย์รวมดาวน์โหลดสไลด์บรรยาย (PDF) เอกสารวิชาการ และสรุปผลงานรายสัปดาห์</p>
+            <span class="hub-link">เข้าสู่เมนู <i class="fa-solid fa-arrow-right-long"></i></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           Section: Schedule (ตารางเรียน)
+           ========================================== -->
+      <section id="schedule-page" class="page-section">
+        <!-- Live Class Banner Schedule -->
+        <div id="live-class-banner-schedule" class="live-class-banner" style="display: none; margin-bottom: 1.5rem;"></div>
+        
+        <!-- Advanced Filter Panel -->
+        <div class="filter-box">
+          <h4 class="filter-title">
+            <i class="fa-solid fa-magnifying-glass"></i> ระบบกรองและค้นหารายวิชาอัจฉริยะ
+          </h4>
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="filter-search">ค้นหาหัวข้อ / วิชาเรียน</label>
+              <input type="text" id="filter-search" class="form-control" placeholder="พิมพ์คำสำคัญ...">
+            </div>
+            <div class="form-group">
+              <label for="filter-week">เลือกสัปดาห์เรียน</label>
+              <select id="filter-week" class="form-control">
+                <option value="">-- ทุกสัปดาห์ --</option>
+                <option value="1">สัปดาห์ที่ 1</option>
+                <option value="2">สัปดาห์ที่ 2</option>
+                <option value="3">สัปดาห์ที่ 3</option>
+                <option value="4">สัปดาห์ที่ 4</option>
+                <option value="5">สัปดาห์ที่ 5</option>
+                <option value="6">สัปดาห์ที่ 6</option>
+                <option value="7">สัปดาห์ที่ 7</option>
+                <option value="8">สัปดาห์ที่ 8</option>
+                <option value="9">สัปดาห์ที่ 9</option>
+                <option value="10">สัปดาห์ที่ 10</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filter-date">กรองวันที่</label>
+              <input type="date" id="filter-date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="filter-lecturer">เลือกอาจารย์ / วิทยากร</label>
+              <select id="filter-lecturer" class="form-control">
+                <option value="">-- ทุกท่าน --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filter-location">สถานที่ / ห้องเรียน</label>
+              <select id="filter-location" class="form-control">
+                <option value="">-- ทุกสถานที่ --</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-actions">
+            <button id="btn-reset-filters" class="btn-reset-filters">
+              <i class="fa-solid fa-arrow-rotate-left"></i> ล้างการกรอง
+            </button>
+          </div>
+        </div>
+
+        <!-- Week pills selection -->
+        <div class="week-tabs-container" id="week-tabs-nav">
+          <span class="week-tab-pill active" data-week="1">สัปดาห์ที่ 1</span>
+          <span class="week-tab-pill" data-week="2">สัปดาห์ที่ 2</span>
+          <span class="week-tab-pill" data-week="3">สัปดาห์ที่ 3</span>
+          <span class="week-tab-pill" data-week="4">สัปดาห์ที่ 4</span>
+          <span class="week-tab-pill" data-week="5">สัปดาห์ที่ 5</span>
+          <span class="week-tab-pill" data-week="6">สัปดาห์ที่ 6</span>
+          <span class="week-tab-pill" data-week="7">สัปดาห์ที่ 7</span>
+          <span class="week-tab-pill" data-week="8">สัปดาห์ที่ 8</span>
+          <span class="week-tab-pill" data-week="9">สัปดาห์ที่ 9</span>
+          <span class="week-tab-pill" data-week="10">สัปดาห์ที่ 10</span>
+        </div>
+
+        <!-- Active Week Detail Card -->
+        <div class="week-info-banner" id="week-info-banner">
+          <div class="week-banner-meta">
+            <div class="week-banner-title" id="week-title-display">สัปดาห์ที่ 1</div>
+            <div class="week-banner-dates" id="week-dates-display">วันที่ 18 - 22 พฤษภาคม 2569</div>
+          </div>
+          <div class="week-banner-detail" id="week-mode-display">
+            <i class="fa-solid fa-location-dot"></i> รูปแบบการเรียน: Onsite
+          </div>
+        </div>
+
+        <!-- Day Schedule Containers -->
+        <div id="schedule-timeline-container">
+          <!-- Timelines are dynamically rendered here -->
+        </div>
+
+        <!-- Floating download button -->
+        <button id="btn-download-pdf-schedule" class="fab-pdf-download" title="ดาวน์โหลดตารางอบรมฉบับเต็ม (PDF)">
+          <i class="fa-solid fa-file-pdf"></i>
+        </button>
+      </section>
+
+      <!-- ==========================================
+           Section: Yearbook (ทำเนียบรุ่น)
+           ========================================== -->
+      <section id="yearbook-page" class="page-section">
+        <div class="search-header-container">
+          <div class="search-bar-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="yearbook-search" class="search-bar-control" placeholder="ค้นหาชื่อ, ตำแหน่ง หรือหน่วยงาน...">
+          </div>
+          <span class="badge-year" id="student-count-badge">
+            <i class="fa-solid fa-users"></i> ทั้งหมด 41 ท่าน
+          </span>
+        </div>
+
+        <div class="yearbook-grid" id="students-grid-container">
+          <!-- Students are dynamically rendered here -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           Section: Lecturers (ทำเนียบอาจารย์)
+           ========================================== -->
+      <section id="lecturers-page" class="page-section">
+        <div class="search-header-container">
+          <div class="search-bar-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="lecturers-search" class="search-bar-control" placeholder="ค้นหารายชื่อวิทยากร...">
+          </div>
+          <span class="badge-year" id="lecturer-count-badge">
+            <i class="fa-solid fa-chalkboard-user"></i> ทั้งหมด
+          </span>
+        </div>
+
+        <div class="lecturer-grid" id="lecturers-grid-container">
+          <!-- Lecturers are dynamically rendered here -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           Section: Gallery (ภาพกิจกรรม)
+           ========================================== -->
+      <section id="gallery-page" class="page-section">
+
+        <!-- View: แสดงรายการโฟลเดอร์ -->
+        <div id="gallery-folders-view">
+          <div class="gallery-section-header">
+            <div class="gallery-section-title">
+              <i class="fa-solid fa-folder-open" style="color: var(--accent);"></i>
+              เลือกโฟลเดอร์เพื่อดูภาพกิจกรรม
+            </div>
+            <span class="badge-year" id="gallery-folder-count-badge">
+              <i class="fa-solid fa-images"></i> 0 โฟลเดอร์
+            </span>
+          </div>
+          <div class="gallery-folders-grid" id="gallery-folders-grid">
+            <!-- Folder cards จะ render โดย JS -->
+          </div>
+        </div>
+
+        <!-- View: แสดงรูปภาพในโฟลเดอร์ที่เลือก -->
+        <div id="gallery-folder-detail" class="gallery-folder-detail">
+          <div class="gallery-back-bar">
+            <button class="gallery-back-btn" id="gallery-back-btn">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ
+            </button>
+            <div class="gallery-back-bar-title" id="gallery-folder-detail-title">
+              <i class="fa-solid fa-folder-open" style="color: var(--accent);"></i>
+              <span>ชื่อโฟลเดอร์</span>
+            </div>
+            <div style="margin-left: auto;">
+              <button class="gallery-lightbox-btn" id="btn-open-drive-fullscreen" style="background: var(--primary); border-color: var(--primary); padding: 0.5rem 1rem;">
+                <i class="fa-solid fa-up-right-from-square"></i> เปิดใน Google Drive
+              </button>
+            </div>
+          </div>
+          <div class="gallery-drive-frame-wrap">
+            <div class="gallery-drive-loading" id="gallery-drive-loading">
+              <div style="width: 44px; height: 44px; border: 3px solid var(--primary-light); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s infinite linear;"></div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">กำลังโหลดภาพกิจกรรม...</div>
+            </div>
+            <iframe id="gallery-folder-iframe" src="" allowfullscreen
+              onload="const l=document.getElementById('gallery-drive-loading'); if(l){l.style.opacity='0'; setTimeout(()=>l.style.display='none',500);}"></iframe>
+          </div>
+        </div>
+
+        <!-- Hidden legacy elements (ไม่ให้ JS error) -->
+        <div id="gallery-tabs-nav" style="display:none !important;"></div>
+        <div id="gallery-grid-container" style="display:none !important;"></div>
+        <iframe id="gallery-drive-iframe" src="" style="display:none !important;"></iframe>
+      </section>
+
+      <!-- ==========================================
+           Section: Materials (คลังสื่อการสอน)
+           ========================================== -->
+      <section id="materials-page" class="page-section">
+        <div class="search-header-container">
+          <div class="search-bar-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="materials-search" class="search-bar-control" placeholder="ค้นหาชื่อสไลด์หรือวิทยากร...">
+          </div>
+        </div>
+
+        <div class="materials-grid" id="materials-grid-container">
+          <!-- Materials cards are dynamically rendered here -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           Section: Admin & Sync Settings
+           ========================================== -->
+      <section id="admin-page" class="page-section">
+        
+        <!-- Admin Login Panel -->
+        <div id="admin-login-panel" class="admin-login-card">
+          <div class="admin-login-icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h4 class="admin-login-title">ระบบจัดการข้อมูลสำหรับแอดมิน</h4>
+          <p class="admin-login-desc">กรุณากรอกรหัสผ่านเพื่อเข้าปรับปรุงแก้ไขข้อมูลหลักสูตร</p>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <input type="password" id="admin-password-input" class="form-control" style="text-align: center;" placeholder="กรอกรหัสผ่านแอดมิน">
+            <div id="admin-login-error" style="color: #e74c3c; font-size: 0.8rem; margin-top: 0.5rem; display: none;">รหัสผ่านไม่ถูกต้อง</div>
+          </div>
+          <button id="btn-admin-login" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบแอดมิน
+          </button>
+        </div>
+
+        <!-- Admin Control Panel Dashboard -->
+        <div id="admin-dashboard-panel" class="admin-panel-container" style="display: none;">
+          
+          <!-- Sync Notice Banner -->
+          <div class="admin-sync-banner">
+            <div class="admin-sync-text">
+              <i class="fa-solid fa-database"></i>
+              <div>
+                <div class="admin-sync-title">สถานะการเชื่อมต่อฐานข้อมูล Google Sheets</div>
+                <div class="admin-sync-desc" id="sync-status-text">ใช้ข้อมูลเริ่มต้น (Local JSON) ยังไม่ได้เชื่อมต่อไปยัง Google Sheet</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+              <button id="btn-sync-now" class="btn btn-accent btn-sm" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-rotate"></i> ซิงค์ข้อมูลเดี๋ยวนี้
+              </button>
+              <button id="btn-admin-logout" class="btn btn-outline-white btn-sm" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-color: rgba(0,0,0,0.1); color: var(--text-main);">
+                <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
+              </button>
+            </div>
+          </div>
+
+          <!-- Admin Tabs -->
+          <div class="admin-tabs-nav">
+            <button class="admin-tab-btn active" data-tab="admin-tab-students">ทำเนียบผู้เรียน</button>
+            <button class="admin-tab-btn" data-tab="admin-tab-schedule">ตารางเรียน</button>
+            <button class="admin-tab-btn" data-tab="admin-tab-gallery">📁 ภาพกิจกรรม</button>
+            <button class="admin-tab-btn" data-tab="admin-tab-settings">ตั้งค่าระบบ &amp; GAS</button>
+          </div>
+
+          <!-- Admin Tab: Students -->
+          <div id="admin-tab-students" class="admin-tab-content active">
+            <div class="admin-header-actions" style="margin-bottom: 1.5rem;">
+              <h4 style="font-weight: 700; color: var(--primary);">จัดการข้อมูลผู้เข้ารับการอบรม (41 ท่าน)</h4>
+              <div style="display: flex; gap: 0.5rem;">
+                <button id="btn-save-students-sync" class="btn btn-accent btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                  <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลลงชีต
+                </button>
+                <button id="btn-add-student" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                  <i class="fa-solid fa-user-plus"></i> เพิ่มรายชื่อผู้เรียน
+                </button>
+              </div>
+            </div>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">ลำดับ</th>
+                    <th style="width: 70px;">รูป</th>
+                    <th>ชื่อ - สกุล</th>
+                    <th>ตำแหน่ง</th>
+                    <th>หน่วยงาน/สังกัด</th>
+                    <th>เบอร์โทร</th>
+                    <th style="width: 120px; text-align: center;">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-table-body">
+                  <!-- Generated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin Tab: Schedule -->
+          <div id="admin-tab-schedule" class="admin-tab-content">
+            <div class="admin-header-actions" style="margin-bottom: 1.5rem;">
+              <h4 style="font-weight: 700; color: var(--primary);">จัดการวิชาเรียนและกิจกรรมหลักสูตร</h4>
+              <div style="display: flex; gap: 0.5rem;">
+                <button id="btn-save-schedule-sync" class="btn btn-accent btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                  <i class="fa-solid fa-floppy-disk"></i> บันทึกตารางเรียนลงชีต
+                </button>
+                <button id="btn-add-course" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                  <i class="fa-solid fa-calendar-plus"></i> เพิ่มวิชาอบรม
+                </button>
+              </div>
+            </div>
+            
+            <!-- Admin Schedule Filter Panel -->
+            <div class="admin-filter-box" style="margin-bottom: 1.5rem; padding: 1rem; border-radius: var(--radius-md); background: #f8fafc; border: 1px solid var(--border-light);">
+              <div class="filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admin-filter-search" style="font-size: 0.75rem; margin-bottom: 0.25rem; display: block; font-weight: 600;">ค้นหาหัวข้อ / วิชาเรียน</label>
+                  <input type="text" id="admin-filter-search" class="form-control" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" placeholder="พิมพ์คำสำคัญ...">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admin-filter-week" style="font-size: 0.75rem; margin-bottom: 0.25rem; display: block; font-weight: 600;">เลือกสัปดาห์</label>
+                  <select id="admin-filter-week" class="form-control" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+                    <option value="">-- ทุกสัปดาห์ --</option>
+                    <option value="1">สัปดาห์ที่ 1</option>
+                    <option value="2">สัปดาห์ที่ 2</option>
+                    <option value="3">สัปดาห์ที่ 3</option>
+                    <option value="4">สัปดาห์ที่ 4</option>
+                    <option value="5">สัปดาห์ที่ 5</option>
+                    <option value="6">สัปดาห์ที่ 6</option>
+                    <option value="7">สัปดาห์ที่ 7</option>
+                    <option value="8">สัปดาห์ที่ 8</option>
+                    <option value="9">สัปดาห์ที่ 9</option>
+                    <option value="10">สัปดาห์ที่ 10</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admin-filter-lecturer" style="font-size: 0.75rem; margin-bottom: 0.25rem; display: block; font-weight: 600;">อาจารย์ / วิทยากร</label>
+                  <select id="admin-filter-lecturer" class="form-control" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+                    <option value="">-- ทุกวิทยากร --</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admin-filter-location" style="font-size: 0.75rem; margin-bottom: 0.25rem; display: block; font-weight: 600;">สถานที่ / ห้องเรียน</label>
+                  <select id="admin-filter-location" class="form-control" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+                    <option value="">-- ทุกสถานที่ --</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 80px;">สัปดาห์</th>
+                    <th>วัน / เวลา</th>
+                    <th>วิชาเรียน / หัวข้ออบรม</th>
+                    <th>วิทยากร</th>
+                    <th>สถานที่</th>
+                    <th style="width: 120px; text-align: center;">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-schedule-table-body">
+                  <!-- Generated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin Tab: Gallery Folders -->
+          <div id="admin-tab-gallery" class="admin-tab-content">
+            <div class="admin-header-actions" style="margin-bottom: 1.5rem;">
+              <h4 style="font-weight: 700; color: var(--primary);"><i class="fa-solid fa-folder-open"></i> จัดการโฟลเดอร์ภาพกิจกรรม</h4>
+              <div style="display: flex; gap: 0.5rem;">
+                <button id="btn-save-gallery-sync" class="btn btn-accent btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                  <i class="fa-solid fa-floppy-disk"></i> บันทึกโฟลเดอร์ลงชีต
+                </button>
+                <button id="btn-add-gallery-folder" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                  <i class="fa-solid fa-folder-plus"></i> เพิ่มโฟลเดอร์ใหม่
+                </button>
+              </div>
+            </div>
+            
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.5;">
+              <i class="fa-solid fa-circle-info" style="color: var(--accent);"></i>
+              เพิ่มชื่อโฟลเดอร์และวาง <strong>Folder ID</strong> หรือลิงก์ที่แชร์จาก Google Drive เพื่อสร้างเป็นอัลบั้ม
+            </p>
+            
+            <div class="admin-table-container">
+              <table class="admin-table gallery-admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">ลำดับ</th>
+                    <th style="width: 60px;">สี/ไอคอน</th>
+                    <th>ชื่อโฟลเดอร์/อัลบั้ม</th>
+                    <th>Drive Folder ID</th>
+                    <th style="width: 130px; text-align: center;">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-gallery-folders-table-body">
+                  <!-- Folder table rows will be rendered here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin Tab: Settings -->
+          <div id="admin-tab-settings" class="admin-tab-content">
+            <div class="settings-grid">
+              
+              <!-- Connection Card -->
+              <div class="settings-card">
+                <h5 class="settings-card-title">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> เชื่อมต่อ Google Sheets (ผ่าน GAS Web App)
+                </h5>
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                  <label for="settings-gas-url">Google Apps Script Web App URL</label>
+                  <input type="text" id="settings-gas-url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
+                  <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.25rem; display: block;">
+                    *วาง URL ของบริการเว็บบน Google Apps Script ที่ติดตั้งในสเปรดชีตของคุณ
+                  </small>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                  <label for="settings-sheet-url">ลิงก์ Google Sheet สำหรับแสดงผลในระบบ</label>
+                  <input type="text" id="settings-sheet-url" class="form-control" placeholder="https://docs.google.com/spreadsheets/d/.../edit">
+                </div>
+                <button id="btn-test-connection" class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 1rem;">
+                  <i class="fa-solid fa-network-wired"></i> ทดสอบการเชื่อมต่อ & โหลดข้อมูลจากชีต
+                </button>
+                <button id="btn-push-local-data" class="btn btn-accent" style="width: 100%; justify-content: center;">
+                  <i class="fa-solid fa-cloud-upload"></i> อัปโหลดข้อมูลเริ่มต้นไปที่ Google Sheets
+                </button>
+              </div>
+
+              <!-- General Settings Card -->
+              <div class="settings-card">
+                <h5 class="settings-card-title">
+                  <i class="fa-solid fa-gears"></i> การตั้งค่าทั่วไปและการจำลองคลังรูปภาพ
+                </h5>
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                  <label for="settings-admin-password">เปลี่ยนรหัสผ่านผู้ดูแลระบบ (Admin Password)</label>
+                  <input type="password" id="settings-admin-password" class="form-control" placeholder="รหัสผ่านใหม่สำหรับแอดมิน">
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem; display:none;">
+                  <!-- legacy element, kept to avoid JS error -->
+                  <label for="settings-drive-folder">ID โฟลเดอร์ Google Drive (สำรอง)</label>
+                  <input type="text" id="settings-drive-folder" class="form-control">
+                </div>
+                
+                <div style="border-top: 1px solid var(--border-light); padding-top: 1.5rem; margin-top: 1.5rem;">
+                  <h6 style="font-weight: 700; color: var(--primary); margin-bottom: 1rem;">
+                    <i class="fa-solid fa-images"></i> ภาพสไลด์โชว์ในหน้าแรก
+                  </h6>
+                  <div class="slide-admin-list" id="hero-slides-admin-list">
+                    <!-- Slides list will be generated here -->
+                  </div>
+                  <button id="btn-add-hero-slide" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                    <i class="fa-solid fa-plus"></i> เพิ่มภาพสไลด์
+                  </button>
+                  <button id="btn-save-slides-sync" class="btn btn-accent" style="width: 100%; justify-content: center; font-size: 0.85rem; margin-bottom: 1.5rem; display: flex; gap: 0.5rem; align-items: center;">
+                    <i class="fa-solid fa-floppy-disk"></i> บันทึกภาพสไลด์ลงชีต
+                  </button>
+                </div>
+
+                <button id="btn-save-settings" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  <i class="fa-solid fa-floppy-disk"></i> บันทึกการตั้งค่าระบบทั้งหมด
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==========================================
+       Detail Modals System
+       ========================================== -->
+  
+  <!-- Modal: Student Profile Details -->
+  <div id="modal-student-detail" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">รายละเอียดข้อมูลผู้เข้ารับการอบรม</span>
+        <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="student-detail-profile">
+          <img src="" alt="Avatar" id="modal-student-avatar" class="student-detail-avatar">
+          <div class="student-detail-meta">
+            <h4 id="modal-student-name" class="student-detail-name">นายแพทย์สาธารณสุข</h4>
+            <div id="modal-student-pos" class="student-detail-pos">ตำแหน่งแพทย์ปฏิบัติการ</div>
+            <div id="modal-student-org" class="student-detail-org">โรงพยาบาลกระทรวงสาธารณสุข</div>
+          </div>
+        </div>
+        <div class="student-detail-bio-box">
+          <div class="student-detail-bio-title">ประวัติย่อ / ข้อมูลผู้เรียน</div>
+          <div id="modal-student-bio" class="student-detail-bio-text">ไม่มีข้อมูลประวัติผู้เรียน</div>
+        </div>
+        <ul class="student-detail-contact-list">
+          <li class="student-detail-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span id="modal-student-tel">081-234-5678</span>
+          </li>
+          <li class="student-detail-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span id="modal-student-email">student@moph.go.th</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Course Details -->
+  <div id="modal-course-detail" class="modal-overlay">
+    <div class="modal-container" style="max-width: 750px; width: 95%;">
+      <div class="modal-header">
+        <span class="modal-title">รายละเอียดชั่วโมงวิชาเรียน</span>
+        <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;" id="modal-course-tags">
+          <!-- Tags go here -->
+        </div>
+        <h4 id="modal-course-title" class="student-detail-name" style="font-size: 1.25rem; margin-bottom: 1rem; border-bottom: none;">
+          วิชาเรียนทดสอบ
+        </h4>
+        <div id="modal-course-desc" class="student-detail-bio-text" style="margin-bottom: 1.5rem; line-height: 1.7;">
+          รายละเอียดเชิงลึกและหัวข้อประเด็นการอบรม
+        </div>
+        
+        <!-- Lecturers section with photo cards -->
+        <div class="course-lecturers-section" style="margin-bottom: 1.5rem;">
+          <div class="student-detail-bio-title" style="color: var(--primary); font-weight: 700; margin-bottom: 0.75rem;">วิทยากรผู้บรรยาย</div>
+          <div id="modal-course-lecturers-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <!-- Dynamic lecturers with photos and names -->
+          </div>
+        </div>
+
+        <ul class="student-detail-contact-list" style="border-top: none; padding-top: 0; margin-top: 0; margin-bottom: 1.5rem;">
+          <li class="student-detail-contact-item">
+            <i class="fa-solid fa-clock"></i>
+            <span id="modal-course-time">9.00 - 12.00 น.</span>
+          </li>
+          <li class="student-detail-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span id="modal-course-location">ห้องแมคโนเลีย 1</span>
+          </li>
+        </ul>
+
+        <!-- PDF Preview and Tabs -->
+        <div id="modal-course-preview-container" style="margin-top: 1.5rem; display: none; border-top: 1px solid var(--border-light); padding-top: 1.5rem;">
+          <div style="font-weight: 600; color: var(--primary); margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+            <span><i class="fa-solid fa-file-pdf"></i> เอกสารการสอน & สรุปย่อ</span>
+            <button id="btn-fullscreen-preview" class="btn btn-accent btn-sm" style="font-size: 0.75rem; padding: 0.35rem 0.75rem; font-weight: 500; height: auto;" title="เปิดดูเต็มหน้าจอ">
+              <i class="fa-solid fa-up-right-from-square"></i> เปิดหน้าต่างใหม่
+            </button>
+          </div>
+          <div id="modal-course-preview-tabs" style="display: flex; gap: 0.35rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
+            <!-- Dynamic preview tabs -->
+          </div>
+          <div class="pdf-iframe-wrapper" style="position: relative; width: 100%; height: 420px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
+            <iframe id="modal-course-pdf-iframe" src="" style="width: 100%; height: 100%; border: none;" allow="autoplay"></iframe>
+          </div>
+          <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">
+            <i class="fa-solid fa-circle-info"></i> หากเอกสารไม่แสดงผล กรุณาตั้งค่าลิงก์ใน Google Drive ให้เป็น <strong>"ทุกคนที่มีลิงก์มีสิทธิ์อ่าน" (Anyone with the link can view)</strong> หรือใช้ปุ่ม <strong>"เปิดหน้าต่างใหม่"</strong> ด้านบนเพื่อดู/ดาวน์โหลดในแท็บใหม่
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Student Add/Edit Form -->
+  <div id="modal-student-form" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-student-form-title">แก้ไขประวัติผู้เรียน</span>
+        <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="student-edit-form" class="form-grid">
+          <input type="hidden" id="form-student-id">
+          <div class="form-group">
+            <label for="form-student-name">ชื่อ - นามสกุล *</label>
+            <input type="text" id="form-student-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="form-student-pos">ตำแหน่งงาน *</label>
+            <input type="text" id="form-student-pos" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="form-student-org">หน่วยงาน / สังกัด *</label>
+            <input type="text" id="form-student-org" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="form-student-tel">เบอร์โทรศัพท์</label>
+            <input type="text" id="form-student-tel" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="form-student-email">อีเมล</label>
+            <input type="email" id="form-student-email" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="form-student-avatar">URL รูปภาพประจำตัว (ลิงก์จาก Google Drive หรือเว็บทั่วไป)</label>
+            <input type="text" id="form-student-avatar" class="form-control" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="form-student-bio">ประวัติย่อ</label>
+            <textarea id="form-student-bio" class="form-control" rows="3" placeholder="ประวัติการศึกษาและการทำงานพอสังเขป"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 1rem;">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลผู้เรียน
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Course Add/Edit Form -->
+  <div id="modal-course-form" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-course-form-title">แก้ไขข้อมูลวิชาเรียน</span>
+        <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="course-edit-form" class="form-grid">
+          <input type="hidden" id="form-course-id">
+          <input type="hidden" id="form-course-week-hidden">
+          <div class="form-group">
+            <label for="form-course-week">สัปดาห์ที่อบรม *</label>
+            <select id="form-course-week" class="form-control" required>
+              <option value="1">สัปดาห์ที่ 1</option>
+              <option value="2">สัปดาห์ที่ 2</option>
+              <option value="3">สัปดาห์ที่ 3</option>
+              <option value="4">สัปดาห์ที่ 4</option>
+              <option value="5">สัปดาห์ที่ 5</option>
+              <option value="6">สัปดาห์ที่ 6</option>
+              <option value="7">สัปดาห์ที่ 7</option>
+              <option value="8">สัปดาห์ที่ 8</option>
+              <option value="9">สัปดาห์ที่ 9</option>
+              <option value="10">สัปดาห์ที่ 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="form-course-day">วันอบรม (เช่น วันจันทร์ที่ 18 พฤษภาคม 2569) *</label>
+            <input type="text" id="form-course-day" class="form-control" required placeholder="วันจันทร์ที่ 18 พฤษภาคม 2569" list="datalist-course-days">
+          </div>
+          <div class="form-group">
+            <label for="form-course-time">เวลาอบรม (เช่น 09.00 - 12.00 น.) *</label>
+            <input type="text" id="form-course-time" class="form-control" required placeholder="09.00 - 12.00 น." list="datalist-course-times">
+          </div>
+          <div class="form-group">
+            <label for="form-course-subject">หัวข้อวิชา / หัวข้ออบรม *</label>
+            <input type="text" id="form-course-subject" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="form-course-lecturer">ชื่อวิทยากรผู้สอน (คั่นด้วยเครื่องหมายจุลภาค , หากมีหลายคน) *</label>
+            <input type="text" id="form-course-lecturer" class="form-control" required placeholder="เช่น รศ.ดร.มนตรี โสคติยานุรักษ์, อ.ปาจรียา สุริวงศ์" list="datalist-course-lecturers">
+          </div>
+          <div class="form-group">
+            <label for="form-course-location">สถานที่ / ห้องอบรม *</label>
+            <input type="text" id="form-course-location" class="form-control" required placeholder="เช่น ห้องแมคโนเลีย 1" list="datalist-course-locations">
+          </div>
+          <div class="form-group">
+            <label for="form-course-details">รายละเอียดหัวข้ออบรมเพิ่มเติม</label>
+            <textarea id="form-course-details" class="form-control" rows="3" placeholder="รายละเอียดเนื้อหาวิชาที่จะเรียน..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="form-course-slide">URL ลิงก์ดาวน์โหลดสไลด์ PDF (Google Drive)</label>
+            <input type="text" id="form-course-slide" class="form-control" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="form-course-summary">URL ลิงก์สรุปบทเรียน PDF (Google Drive)</label>
+            <input type="text" id="form-course-summary" class="form-control" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="form-course-onepage">URL ลิงก์ One Page Summary (Google Drive)</label>
+            <input type="text" id="form-course-onepage" class="form-control" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="form-course-lecturer-images">URL รูปภาพวิทยากรผู้สอน (คั่นด้วยเครื่องหมายจุลภาค , หากมีหลายคน ให้ตรงกับลำดับวิทยากร)</label>
+            <input type="text" id="form-course-lecturer-images" class="form-control" placeholder="เช่น https://image1.jpg, https://image2.jpg">
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 1rem;">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลวิชาเรียน
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay for API Actions -->
+  <div id="action-loading" class="modal-overlay" style="z-index: 1100;">
+    <div style="text-align: center; color: white;">
+      <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 3rem; margin-bottom: 1rem; color: var(--gold);"></i>
+      <div id="action-loading-text">กำลังประมวลผลธุรกรรม...</div>
+    </div>
+  </div>
+
+  <!-- Modal: Gallery Folder Add/Edit Form -->
+  <div id="modal-gallery-folder-form" class="modal-overlay">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-gallery-folder-form-title">
+          <i class="fa-solid fa-folder-plus"></i> เพิ่มโฟลเดอร์ภาพกิจกรรม
+        </span>
+        <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="gallery-folder-form" class="form-grid">
+          <input type="hidden" id="form-folder-id">
+          <div class="form-group">
+            <label for="form-folder-name">ชื่อโฟลเดอร์ (ภาษาไทยหรืออังกฤษ) *</label>
+            <input type="text" id="form-folder-name" class="form-control" required
+              placeholder="เช่น พิธีเปิดการอบรม, ศึกษาดูงาน สัปดาห์ที่ 1">
+          </div>
+          <div class="form-group">
+            <label for="form-folder-drive-id">Google Drive Folder ID หรือ URL *</label>
+            <input type="text" id="form-folder-drive-id" class="form-control" required
+              placeholder="เช่น 1bWITLO7EO2suCyg2DeUcdx_cynhuoGDV หรือ https://drive.google.com/drive/folders/...">
+            <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.25rem; display: block;">
+              * เปิดโฟลเดอร์ใน Google Drive แล้วคัดลอก ID จาก URL: drive.google.com/drive/folders/<strong>ID ตรงนี้</strong>
+            </small>
+          </div>
+          <div class="form-group">
+            <label for="form-folder-icon">ไอคอน (Emoji)</label>
+            <input type="text" id="form-folder-icon" class="form-control" placeholder="เช่น 📷 🎓 🏥 📸 🌟"
+              style="font-size: 1.5rem;" maxlength="4">
+          </div>
+          <div class="form-group">
+            <label for="form-folder-color">สีพื้นหลังไอคอน</label>
+            <select id="form-folder-color" class="form-control">
+              <option value="rgba(15,76,58,0.1)">🟢 เขียวเข้ม (Primary)</option>
+              <option value="rgba(230,126,34,0.12)">🟠 ทอง (Accent)</option>
+              <option value="rgba(52,152,219,0.12)">🔵 ฟ้า (Blue)</option>
+              <option value="rgba(155,89,182,0.12)">🟣 ม่วง (Purple)</option>
+              <option value="rgba(231,76,60,0.12)">🔴 แดง (Red)</option>
+              <option value="rgba(26,188,156,0.12)">🩵 เขียวอ่อน (Teal)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="form-folder-desc">คำอธิบายเพิ่มเติม (ไม่จำเป็น)</label>
+            <input type="text" id="form-folder-desc" class="form-control" placeholder="เช่น ภาพกิจกรรมสัปดาห์แรก 18-22 พ.ค. 2569">
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 0.5rem;">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกโฟลเดอร์
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Hero Slide Add/Edit Form -->
+  <div id="modal-hero-slide-form" class="modal-overlay">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-hero-slide-form-title">
+          <i class="fa-solid fa-image"></i> เพิ่มรูปภาพ Slideshow หน้าแรก
+        </span>
+        <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="hero-slide-form" class="form-grid">
+          <input type="hidden" id="form-slide-id">
+          <div class="form-group">
+            <label for="form-slide-url">URL รูปภาพ (Google Drive share link หรือ URL รูปภาพทั่วไป) *</label>
+            <input type="text" id="form-slide-url" class="form-control" required
+              placeholder="https://drive.google.com/file/d/... หรือ https://example.com/photo.jpg">
+            <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.25rem; display: block;">
+              * สำหรับ Google Drive: เปิดรูปแล้วเลือก "แชร์" → "ทุกคนที่มีลิงก์" จากนั้นคัดลอก URL
+            </small>
+          </div>
+          <div class="form-group">
+            <label for="form-slide-caption">หัวข้อ / ชื่อภาพ</label>
+            <input type="text" id="form-slide-caption" class="form-control"
+              placeholder="เช่น หลักสูตร นบส.สธ. รุ่นที่ 7">
+          </div>
+          <div class="form-group">
+            <label for="form-slide-subtitle">คำบรรยายย่อย</label>
+            <input type="text" id="form-slide-subtitle" class="form-control"
+              placeholder="เช่น ภาพบรรยากาศการเรียน ณ วันที่ 18 พฤษภาคม 2569">
+          </div>
+          <!-- Preview -->
+          <div id="slide-preview-box" style="display:none; margin-top: 0.5rem;">
+            <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">ตัวอย่างรูปภาพ:</label>
+            <img id="slide-preview-img" src="" alt="Preview"
+              style="width:100%; height:160px; object-fit:cover; border-radius:var(--radius-sm); margin-top:0.5rem; border:1px solid var(--border-light);">
+          </div>
+          <button type="button" id="btn-preview-slide" class="btn btn-outline-white"
+            style="border-color: var(--border-light); color: var(--text-main); font-size: 0.85rem; justify-content:center;">
+            <i class="fa-solid fa-eye"></i> ดูตัวอย่างรูปภาพ
+          </button>
+          <button type="submit" class="btn btn-primary" style="justify-content: center;">
+            <i class="fa-solid fa-floppy-disk"></i> บันทึกสไลด์
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox: ดูรูปภาพในโฟลเดอร์แบบ Fullscreen -->
+  <div id="gallery-lightbox" class="gallery-lightbox-overlay">
+    <div class="gallery-lightbox-inner">
+      <div class="gallery-lightbox-header">
+        <div class="gallery-lightbox-title">
+          <i class="fa-solid fa-images"></i>
+          <span id="gallery-lightbox-folder-name">ภาพกิจกรรม</span>
+        </div>
+        <div class="gallery-lightbox-controls">
+          <a id="gallery-lightbox-drive-link" href="#" target="_blank" class="gallery-lightbox-btn">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดใน Drive
+          </a>
+          <button id="gallery-lightbox-close" class="gallery-lightbox-btn close-btn">
+            <i class="fa-solid fa-xmark"></i> ปิด
+          </button>
+        </div>
+      </div>
+      <div class="gallery-lightbox-body">
+        <iframe id="gallery-lightbox-iframe" src="" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+  <!-- Datalist Autocomplete elements -->
+  <datalist id="datalist-course-days"></datalist>
+  <datalist id="datalist-course-times"></datalist>
+  <datalist id="datalist-course-locations"></datalist>
+  <datalist id="datalist-course-lecturers">
+    <!-- Gallery Folder Edit Modal (ใหม่) -->
+    <div class="modal-overlay" id="modal-folder-form">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-folder-form-title"><i class="fa-solid fa-folder-plus"></i> เพิ่มโฟลเดอร์ใหม่</h3>
+          <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="folder-edit-form">
+            <input type="hidden" id="form-folder-id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="form-folder-name" class="required-field">ชื่อโฟลเดอร์ / อัลบั้ม</label>
+                <input type="text" id="form-folder-name" class="form-control" required placeholder="เช่น อบรมสัปดาห์ที่ 1...">
+              </div>
+              
+              <div class="form-group">
+                <label for="form-folder-drive-id" class="required-field">Google Drive Folder ID หรือ Link</label>
+                <input type="text" id="form-folder-drive-id" class="form-control" required placeholder="วาง Google Drive URL หรือ Folder ID">
+                <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.3rem; display: block;">ตัวอย่าง: https://drive.google.com/drive/folders/1eMGC2Y... หรือ 1eMGC2Y...</small>
+              </div>
+
+              <div class="form-group">
+                <label for="form-folder-color">สีที่ใช้แสดงผล (Color Hex)</label>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <input type="color" id="form-folder-color-picker" class="form-control" style="width: 50px; padding: 0.2rem; height: 38px;" value="#16a34a">
+                  <input type="text" id="form-folder-color" class="form-control" value="#16a34a" placeholder="#16a34a">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-folder-icon">ไอคอน (Font Awesome Class)</label>
+                <input type="text" id="form-folder-icon" class="form-control" value="fa-solid fa-folder-open" placeholder="fa-solid fa-folder">
+              </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+              <button type="button" class="btn btn-outline modal-close-action">ยกเลิก</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> บันทึกโฟลเดอร์</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Slide Edit Modal (ใหม่) -->
+    <div class="modal-overlay" id="modal-slide-form">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-slide-form-title"><i class="fa-solid fa-image"></i> เพิ่มสไลด์รูปภาพ</h3>
+          <button class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="slide-edit-form">
+            <input type="hidden" id="form-slide-id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="form-slide-url" class="required-field">URL รูปภาพ</label>
+                <input type="text" id="form-slide-url" class="form-control" required placeholder="ลิงก์รูป หรือ Google Drive Image Link">
+              </div>
+              
+              <div class="form-group">
+                <label for="form-slide-caption">คำบรรยายหลัก (ตัวหนา)</label>
+                <input type="text" id="form-slide-caption" class="form-control" placeholder="เช่น หลักสูตร นบส.สธ. รุ่นที่ 7">
+              </div>
+
+              <div class="form-group">
+                <label for="form-slide-subtitle">คำบรรยายรอง</label>
+                <input type="text" id="form-slide-subtitle" class="form-control" placeholder="เช่น ภาพบรรยากาศการเรียน...">
+              </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+              <button type="button" class="btn btn-outline modal-close-action">ยกเลิก</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> บันทึกสไลด์</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox Modal สำหรับดูรูปภาพแบบขยายใหญ่ (ถ้าดึง link รูปจาก Drive ได้) -->
+    <div class="gallery-lightbox-overlay" id="gallery-lightbox">
+      <div class="gallery-lightbox-inner">
+        <div class="gallery-lightbox-header">
+          <div class="gallery-lightbox-title"><i class="fa-solid fa-image"></i> ภาพกิจกรรม</div>
+          <div class="gallery-lightbox-controls">
+            <button class="gallery-lightbox-btn" id="lightbox-download-btn"><i class="fa-solid fa-download"></i> ดาวน์โหลด</button>
+            <button class="gallery-lightbox-btn close-btn" id="lightbox-close-btn"><i class="fa-solid fa-xmark"></i> ปิด</button>
+          </div>
+        </div>
+        <div class="gallery-lightbox-body" id="gallery-lightbox-body">
+          <button class="gallery-lightbox-nav-btn prev" id="lightbox-prev-btn" style="display:none;"><i class="fa-solid fa-chevron-left"></i></button>
+          <img src="" id="lightbox-img" class="lightbox-image" style="display:none;" />
+          <iframe id="lightbox-iframe" src="" allowfullscreen style="display:none;"></iframe>
+          <button class="gallery-lightbox-nav-btn next" id="lightbox-next-btn" style="display:none;"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- End App Container -->
+
+  <!-- Script Declarations -->
+  <script src="data.js?v=1.1.2"></script>
+  <script src="index.js?v=1.1.2"></script>
+</body>
+</html>
